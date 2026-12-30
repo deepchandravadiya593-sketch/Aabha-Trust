@@ -1,17 +1,18 @@
 # Aabha Trust — Project Status
 
 ## Current phase
-**Phase 2 — Supabase database foundation: migration prepared; manual application pending.**
+**Phase 2 — Supabase database foundation: code prepared; manual migration application pending.**
 
 ## Completed in the repository
 - Next.js App Router and TypeScript project structure.
-- Tailwind CSS v4 integration and responsive public website pages.
-- Shared navigation/footer and public routes for About, Our Work, Transparency, Donate, Contact, Partnerships and Volunteers.
-- Privacy, terms and donation-policy placeholder routes.
+- Responsive public website pages and shared layout.
 - GitHub Actions workflow for lint, type-check and production build.
 - Supabase initial SQL migration at `supabase/migrations/202612300001_initial_schema.sql`.
 - Supabase setup guide at `SUPABASE_SETUP.md`.
-- Environment variable template uses the current publishable/secret key naming.
+- Supabase JS and SSR dependencies added.
+- Browser and cookie-aware server Supabase client helpers added.
+- Next.js 15 middleware added to refresh Supabase Auth sessions using verified claims.
+- Environment template updated to publishable/secret key naming.
 
 ## Supabase migration scope
 - Profiles linked to Supabase Auth users.
@@ -21,7 +22,6 @@
 - Public volunteer, partner and contact submissions; staff-only review.
 - Admin-readable audit log table.
 - RLS enabled for every application table.
-- Role helper functions and Auth profile trigger.
 
 ## Manual Supabase setup still required
 1. Run the initial SQL migration in the Supabase SQL Editor.
