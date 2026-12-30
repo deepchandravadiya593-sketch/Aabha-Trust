@@ -1,7 +1,7 @@
 # Aabha Trust — Project Status
 
 ## Current phase
-**Phase 3 — Staff authentication and admin overview implemented; live deployment/configuration and validation pending.**
+**Phase 3 — Staff authentication and initial administration tools implemented; deployment and live validation pending.**
 
 ## Completed in the repository
 - Next.js App Router and TypeScript project structure.
@@ -12,9 +12,11 @@
 - Browser and cookie-aware server Supabase client helpers.
 - Next.js middleware to refresh cookie-backed Supabase sessions.
 - Staff-only email/password sign-in at `/admin/login`.
-- Protected staff overview at `/admin`, with role-gated summary counts.
-- Sign-out route.
-- Admin workspace responsive styling.
+- Protected staff overview at `/admin`.
+- Staff-only enquiry inbox for volunteer, partner and contact submissions.
+- Staff status updates for enquiries.
+- Content-role project list, draft creation and project publishing/status updates.
+- Sign-out route and responsive admin styling.
 
 ## Supabase database
 - Profiles linked to Supabase Auth users.
@@ -26,15 +28,16 @@
 - RLS enabled for every application table.
 
 ## Manual setup / deployment still required
-1. The user has reported that the migration and first owner role setup were completed.
+1. The user reports that the migration and first owner role setup were completed.
 2. Add the Supabase URL and publishable key as hosting environment variables.
 3. Once a production URL exists, configure Supabase Authentication → URL Configuration.
 4. Verify owner login against the deployed application.
 
 ## Not implemented yet
-- Dedicated screens for project CRUD and enquiry management.
+- Dedicated donation review and verification screen.
 - Server-side donation creation, verification, receipts and payment integration.
-- Storage buckets and policies for project media/documents.
+- Project media storage and upload policies.
+- Audit-log event writing and audit history screen.
 - Email notifications, spam controls, backups and operational monitoring.
 - Final legal/privacy copy and verified trust identity/payment details.
 
