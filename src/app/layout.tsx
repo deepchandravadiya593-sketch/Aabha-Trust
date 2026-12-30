@@ -22,8 +22,7 @@ export const metadata: Metadata = {
     template: "%s | Aabha Trust"
   },
   description:
-    "Discover the mission, work and commitment to transparency of Aabha Trust.",
-  metadataBase: new URL("https://aabha-trust.org")
+    "Discover the mission, work and commitment to transparency of Aabha Trust."
 };
 
 export default function RootLayout({
