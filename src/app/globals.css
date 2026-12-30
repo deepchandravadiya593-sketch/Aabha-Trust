@@ -212,3 +212,35 @@ button, input, textarea { font: inherit; }
 .admin-help-card { background: #e9e7df; }
 .admin-help-card a { display: inline-flex; align-items: center; gap: 8px; color: var(--forest); font-size: 12px; font-weight: 700; margin-top: 12px; }
 @media (max-width: 700px) { .admin-login-card { padding: 30px 24px; } .admin-page { padding: 45px 20px 70px; } .admin-topline { align-items: flex-start; } .admin-sections { grid-template-columns: 1fr; } }
+
+.admin-back { display: inline-flex; align-items: center; gap: 8px; color: var(--forest); font-size: 12px; font-weight: 700; margin-bottom: 28px; }
+.admin-list-section { margin-top: 35px; }
+.admin-list-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.admin-list-heading h2 { font: 400 26px var(--font-display),Georgia,serif; color: var(--forest); margin: 0; }
+.admin-list-heading span { color: var(--muted); font-size: 11px; }
+.admin-empty { padding: 25px; background: white; border: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.admin-enquiry, .admin-project-row { display: flex; justify-content: space-between; gap: 28px; padding: 23px; margin-top: 12px; background: white; border: 1px solid var(--line); }
+.admin-enquiry-main { min-width: 0; flex: 1; }
+.admin-enquiry-meta { display: flex; gap: 13px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 11px; }
+.admin-enquiry-meta strong { color: var(--forest); font-size: 13px; }
+.admin-enquiry h3 { margin: 13px 0 7px; color: var(--forest); font: 400 21px var(--font-display),Georgia,serif; }
+.admin-enquiry p, .admin-project-row p { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin-enquiry small, .admin-project-row small { color: var(--muted); font-size: 10px; }
+.admin-status-form { min-width: 145px; display: flex; flex-direction: column; gap: 9px; }
+.admin-status-form label { display: flex; flex-direction: column; gap: 7px; color: var(--muted); font-size: 10px; }
+.admin-status-form select { min-height: 38px; border: 1px solid var(--line); background: white; color: var(--charcoal); padding: 0 8px; font-size: 11px; }
+.admin-status-form button { min-height: 36px; border: 0; background: var(--forest); color: white; padding: 0 12px; font-size: 11px; font-weight: 700; cursor: pointer; }
+.admin-project-list { margin-top: 30px; }
+.admin-project-row { align-items: center; }
+.admin-project-row h2 { margin: 9px 0 7px; color: var(--forest); font: 400 24px var(--font-display),Georgia,serif; }
+.admin-project-status { display: inline-block; padding: 5px 8px; background: #eee; color: #555; font-size: 9px; text-transform: uppercase; letter-spacing: 1px; }
+.status-published { background: #e6f2e9; color: #21613b; }
+.status-draft { background: #f3efe3; color: #796333; }
+.status-archived { background: #ececec; color: #555; }
+.admin-project-form { display: flex; flex-direction: column; max-width: 720px; margin-top: 30px; padding: 30px; background: white; border: 1px solid var(--line); }
+.admin-project-form label { margin: 16px 0 8px; color: var(--forest); font-size: 12px; font-weight: 700; }
+.admin-project-form input, .admin-project-form textarea { width: 100%; padding: 13px; border: 1px solid #d9ddd7; border-radius: 3px; background: white; color: var(--charcoal); resize: vertical; outline: none; }
+.admin-project-form input:focus, .admin-project-form textarea:focus { border-color: var(--forest); }
+.admin-form-hint { color: var(--muted); font-size: 11px; line-height: 1.7; margin: 18px 0; }
+.admin-project-form button { align-self: flex-start; border: 0; cursor: pointer; }
+@media (max-width: 700px) { .admin-enquiry, .admin-project-row { flex-direction: column; } .admin-status-form { min-width: 0; width: 100%; } .admin-project-form { padding: 22px; } }
