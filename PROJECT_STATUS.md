@@ -1,49 +1,44 @@
 # Aabha Trust — Project Status
 
 ## Current phase
-
-**Phase 1 — Project foundation and public website shell: in progress**
+**Phase 2 — Supabase database foundation: migration prepared; manual application pending.**
 
 ## Completed in the repository
-
 - Next.js App Router and TypeScript project structure.
-- Tailwind CSS v4 integration.
-- Premium visual system based on the approved forest-green, ivory, champagne-gold and charcoal palette.
-- Responsive navigation and shared footer.
-- Editorial homepage and public route shells for About, Our Work, Transparency, Donate, Contact, Partnerships and Volunteers.
+- Tailwind CSS v4 integration and responsive public website pages.
+- Shared navigation/footer and public routes for About, Our Work, Transparency, Donate, Contact, Partnerships and Volunteers.
 - Privacy, terms and donation-policy placeholder routes.
-- Custom not-found page.
-- Environment variable example file with server-only secret separation.
-- GitHub Actions workflow for lint and production-build checks.
+- GitHub Actions workflow for lint, type-check and production build.
+- Supabase initial SQL migration at `supabase/migrations/202612300001_initial_schema.sql`.
+- Supabase setup guide at `SUPABASE_SETUP.md`.
+- Environment variable template uses the current publishable/secret key naming.
 
-## Important data integrity rules
+## Supabase migration scope
+- Profiles linked to Supabase Auth users.
+- Protected role assignments: super_admin, admin, editor and finance.
+- Publicly readable published projects; content staff manage project records.
+- Private donation records; finance/admin roles can review them.
+- Public volunteer, partner and contact submissions; staff-only review.
+- Admin-readable audit log table.
+- RLS enabled for every application table.
+- Role helper functions and Auth profile trigger.
 
-- No legal registration details, tax status, official address, contact details, UPI identifiers, donation QR, financial totals, beneficiary stories or impact figures have been invented.
-- The donation page does not accept or imply payment until the Trust supplies and verifies official payment details.
-- A screenshot must never be treated as proof of payment.
-- Receipt and tax acknowledgement eligibility must be verified before implementation.
+## Manual Supabase setup still required
+1. Run the initial SQL migration in the Supabase SQL Editor.
+2. Create the first owner account under Authentication → Users.
+3. Assign that account the `super_admin` role using the one-time SQL in `SUPABASE_SETUP.md`.
+4. Add the project URL and publishable key to the hosting provider's environment variables.
 
-## Next implementation phases
+## Not implemented yet
+- Admin sign-in screens and protected admin dashboard.
+- Server-side donation creation, verification, receipts and payment integration.
+- Storage buckets and policies for project media/documents.
+- Email notifications, spam controls, backups and operational monitoring.
+- Final legal/privacy copy and verified trust identity/payment details.
 
-1. **Foundation hardening:** dependency lockfile, type-check script, CI verification and Supabase project configuration.
-2. **Supabase schema:** relational migrations, admin roles, RLS policies, storage buckets and audit logging.
-3. **Admin authentication:** secure first-admin bootstrap, role-based access and dashboard shell.
-4. **Content management:** projects, media, team, reports and public content.
-5. **Donation workflow:** donor submission, private screenshot storage, duplicate UTR protection, manual verification, approval and secure document access.
-6. **Documents and notifications:** server-generated acknowledgement PDFs and optional transactional email.
-7. **Testing and deployment:** functional, security and responsive tests; Vercel and Supabase production configuration.
-
-## Required Trust inputs before production
-
-- Exact legal name and registration evidence.
-- Approved logo and authentic photographs with consent.
-- Mission, vision, founding story and authorised team profiles.
-- Verified address, phone, email and social accounts.
-- Official UPI QR, UPI ID and beneficiary name, independently checked.
-- Applicable tax approvals and foreign contribution position.
-- Approved financial reports and donation receipt wording.
-- Named authorised administrators and their role assignments.
-
-## Verification status
-
-The source files have been committed to GitHub. The GitHub Actions workflow has been added, but no successful CI run has yet been confirmed. Do not treat this project as production-ready until CI, security review and the full donation workflow have been tested.
+## Integrity and security
+- Never expose Supabase secret keys in browser code or GitHub.
+- Never mark a donation verified based only on a screenshot or user-entered reference.
+- Public clients cannot read or create donation records in the initial schema.
+- Do not publish unverified registration, tax, address, contact, payment, impact or beneficiary information.
+- The migration has not yet been executed against the live Supabase project; database success is not claimed until the user runs it and confirms the result.
