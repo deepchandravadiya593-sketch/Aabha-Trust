@@ -28,7 +28,7 @@ export async function updateSubmissionStatus(formData: FormData) {
   if (!submissionStatuses.includes(status as (typeof submissionStatuses)[number])) return;
 
   const { supabase } = await requireStaff("staff");
-  const { error } = await supabase.from(table as (typeof allowedTables)[number]).update({ status }).eq("id", id);
+  const { error } = await supabase.from(table as (typeof allowedTables)[number]).update({ status: status as (typeof submissionStatuses)[number] }).eq("id", id);
   if (error) throw new Error("Unable to update submission status.");
   revalidatePath("/admin");
   revalidatePath("/admin/enquiries");
@@ -59,7 +59,7 @@ export async function updateProjectStatus(formData: FormData) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return;
   if (!projectStatuses.includes(status as (typeof projectStatuses)[number])) return;
   const { supabase } = await requireStaff("content");
-  const { error } = await supabase.from("projects").update({ status }).eq("id", id);
+  const { error } = await supabase.from("projects").update({ status: status as (typeof projectStatuses)[number] }).eq("id", id);
   if (error) throw new Error("Unable to update project status.");
   revalidatePath("/admin/projects");
   revalidatePath("/");
