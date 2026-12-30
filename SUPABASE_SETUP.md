@@ -37,17 +37,31 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 
 The publishable key is allowed in browser code. Do not put a Supabase secret key in a `NEXT_PUBLIC_*` variable or commit it to GitHub. The current website does not need a secret key in the browser.
 
-## 4. Auth settings to check
+## 4. Auth settings to check after deployment
+
+You can leave this section until the website has a real deployment URL.
 
 In **Authentication → URL Configuration**:
-- Set the Site URL to the deployed website URL once deployment exists.
-- Add the deployed website URL and local development callback URLs to Redirect URLs when needed.
+- Set **Site URL** to the exact production website origin, for example `https://your-domain.example` (replace this example with the real deployed URL).
+- Add the production origin to **Redirect URLs**.
+- Add your local development URL, usually `http://localhost:3000/**`, if you use local development.
+- Add any preview URL patterns only if you intend to use preview deployments and understand their access implications.
 
-For the first setup, do not enable public admin sign-up. Admin accounts must be created/invited by the project owner.
+Do not use a made-up URL. Update these settings as soon as the production domain is known and before relying on password reset or email confirmation links.
+
+## 5. Admin sign-in
+
+The repository now includes a staff-only sign-in page at `/admin/login` and a protected overview at `/admin`.
+
+- Sign in with the email/password for the owner account created in step 2.
+- The sign-in page checks the authenticated account against the database staff-role function.
+- Accounts without a staff role are signed out and denied access.
+- There is no public admin registration page.
+- If the account was invited without setting a password, complete the Supabase invitation/password setup first.
 
 ## Security notes
 
 - The migration intentionally does not allow public clients to create or read donation records. A future server-side payment workflow must create donation records only after manual reconciliation or a verified payment-provider callback.
 - A screenshot or typed UPI reference is not proof of payment.
 - The migration does not invent the trust's legal registration details, payment details, address, or official contact information.
-- Apply this migration only once to a new project. If it fails, stop and share the exact error; do not repeatedly run partial SQL.
+- Apply the migration only once to a new project. If it fails, stop and share the exact error; do not repeatedly run partial SQL.
