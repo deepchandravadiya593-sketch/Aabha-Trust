@@ -8,10 +8,10 @@ export const dynamic = "force-dynamic";
 async function countRows(
   supabase: Awaited<ReturnType<typeof createClient>>,
   table: "volunteer_applications" | "partner_enquiries" | "contact_messages" | "projects" | "donations",
-  filter?: { column: string; value: string },
+  filter?: { status: string },
 ) {
   let query = supabase.from(table).select("*", { count: "exact", head: true });
-  if (filter) query = query.eq(filter.column, filter.value);
+  if (filter) query = query.eq("status", filter.status);
   const { count, error } = await query;
   return error ? null : (count ?? 0);
 }
@@ -26,10 +26,10 @@ export default async function AdminDashboardPage() {
 
   const { data: financeAllowed } = await supabase.rpc("can_manage_finance");
   const [volunteers, partners, messages, publishedProjects, donations] = await Promise.all([
-    countRows(supabase, "volunteer_applications", { column: "status", value: "new" }),
+    countRows(supabase, "volunteer_applications", { status: "new" }),
     countRows(supabase, "partner_enquiries", { column: "status", value: "new" }),
     countRows(supabase, "contact_messages", { column: "status", value: "new" }),
-    countRows(supabase, "projects", { column: "status", value: "published" }),
+    countRows(supabase, "projects", { status: "published" }),
     financeAllowed ? countRows(supabase, "donations") : Promise.resolve(null),
   ]);
 
@@ -55,7 +55,7 @@ export default async function AdminDashboardPage() {
         })}
       </div>
       <div className="admin-sections">
-        <article className="admin-section-card"><span className="eyebrow">Next workspace modules</span><h2>Manage trust operations</h2><p>The secure foundation is in place. The next development step is to connect these records to dedicated review screens, content editing and activity history.</p><ul><li>Review volunteer, partner and contact submissions</li><li>Create and publish approved project information</li><li>Review donations with finance permissions</li><li>Track administrative changes</li></ul></article>
+        <article className="admin-section-card"><span className="eyebrow">Workspace tools</span><h2>Manage trust operations</h2><p>Open the available tools to review incoming submissions and maintain approved project information.</p><div className="admin-quick-links"><Link href="/admin/enquiries">Review enquiries <ArrowUpRight size={15}/></Link><Link href="/admin/projects">Manage projects <ArrowUpRight size={15}/></Link></div><ul><li>Enquiry status updates are restricted to staff.</li><li>Project publishing is restricted to content staff.</li><li>Donation records remain finance-role restricted.</li></ul></article>
         <article className="admin-section-card admin-help-card"><span className="eyebrow">Security reminder</span><h2>Protect donor information.</h2><p>Never share staff passwords, donor records, secret API keys or payment screenshots in public channels. Donation status must be reconciled against actual bank or payment records.</p><Link href="/transparency">Open transparency centre <ArrowUpRight size={15} /></Link></article>
       </div>
     </section>
