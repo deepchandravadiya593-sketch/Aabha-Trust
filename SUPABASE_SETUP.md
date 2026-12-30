@@ -1,67 +1,51 @@
 # Supabase setup — Aabha Trust
 
-## 1. Apply the database migration
+## 1. Database and owner role
 
-1. Open the Supabase project dashboard for this project.
-2. In the left sidebar, open **SQL Editor**.
-3. Choose **New query**.
-4. Open `supabase/migrations/202612300001_initial_schema.sql` in this repository.
-5. Copy the complete SQL file into the SQL Editor and click **Run**.
-6. Confirm the query completes without an error. Do not run only selected sections.
+The user reports that the initial migration and first owner `super_admin` role setup have already completed. Do not run the migration again unless intentionally setting up a new Supabase project.
 
-The migration creates profiles, protected user roles, public project listings, private donation records, volunteer/partner/contact submissions, audit logs, triggers, and Row Level Security policies.
+## 2. GitHub Pages public configuration
 
-## 2. Create the first owner/admin account
+In GitHub repository **Settings → Secrets and variables → Actions → Variables**, add:
 
-1. In Supabase, open **Authentication → Users**.
-2. Create or invite the email account that will own the trust admin panel. Use an email address you control.
-3. Confirm the account exists and copy its **User UID**.
-4. In SQL Editor, run the following query after replacing the placeholder with that exact UID:
-
-```sql
-insert into public.user_roles (user_id, role)
-values ('REPLACE-WITH-YOUR-AUTH-USER-UUID', 'super_admin')
-on conflict (user_id, role) do nothing;
+```text
+NEXT_PUBLIC_SUPABASE_URL = your Supabase project URL
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = your Supabase publishable key
 ```
 
-Do not give anyone else the `super_admin` role. Add other staff later with the minimum required role: `admin`, `editor`, or `finance`.
+These values are compiled into the browser application. The publishable key is intended for browser use and is safe to expose when RLS is correctly configured. Never add a Supabase secret/service-role key to GitHub variables, browser code or this repository.
 
-## 3. Add the public project settings to the deployment
+## 3. Enable GitHub Pages deployment
 
-Set these environment variables in the hosting provider (and in a local `.env.local` file if running locally):
+1. Open repository **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push to `main` or manually run the **Build and deploy Aabha Trust to GitHub Pages** workflow.
+4. Check the Actions run. The build must pass before the site is considered deployed.
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://kxkdehvuravlcncscsfc.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
-```
+The current project-site build uses `/Aabha-Trust` as its base path. The eventual custom-domain build must use an empty base path.
 
-The publishable key is allowed in browser code. Do not put a Supabase secret key in a `NEXT_PUBLIC_*` variable or commit it to GitHub. The current website does not need a secret key in the browser.
+## 4. Supabase Auth URL configuration
 
-## 4. Auth settings to check after deployment
+After GitHub Pages provides the actual production URL, open Supabase **Authentication → URL Configuration**:
 
-You can leave this section until the website has a real deployment URL.
+- Set **Site URL** to the exact deployed origin.
+- Add the exact production origin and the required auth callback redirect URL to **Redirect URLs**.
+- Add the local development origin only if local development is used.
 
-In **Authentication → URL Configuration**:
-- Set **Site URL** to the exact production website origin, for example `https://your-domain.example` (replace this example with the real deployed URL).
-- Add the production origin to **Redirect URLs**.
-- Add your local development URL, usually `http://localhost:3000/**`, if you use local development.
-- Add any preview URL patterns only if you intend to use preview deployments and understand their access implications.
+When a custom domain is connected later, update both Site URL and Redirect URLs to that real domain.
 
-Do not use a made-up URL. Update these settings as soon as the production domain is known and before relying on password reset or email confirmation links.
+## 5. Admin access
 
-## 5. Admin sign-in
+The static website uses Supabase browser authentication. The admin pages query Supabase directly; Row Level Security and role-checking database functions remain the access-control boundary.
 
-The repository now includes a staff-only sign-in page at `/admin/login` and a protected overview at `/admin`.
-
-- Sign in with the email/password for the owner account created in step 2.
-- The sign-in page checks the authenticated account against the database staff-role function.
-- Accounts without a staff role are signed out and denied access.
+- Sign in at `/admin/login/` with the existing owner account.
+- Accounts without an assigned staff role are signed out.
 - There is no public admin registration page.
-- If the account was invited without setting a password, complete the Supabase invitation/password setup first.
+- Staff must receive only the minimum required role.
 
 ## Security notes
 
-- The migration intentionally does not allow public clients to create or read donation records. A future server-side payment workflow must create donation records only after manual reconciliation or a verified payment-provider callback.
+- Public clients cannot read or create donation records in the initial migration.
 - A screenshot or typed UPI reference is not proof of payment.
-- The migration does not invent the trust's legal registration details, payment details, address, or official contact information.
-- Apply the migration only once to a new project. If it fails, stop and share the exact error; do not repeatedly run partial SQL.
+- Never expose a secret/service-role key.
+- Do not publish unverified registration, tax, address, contact, payment, impact or beneficiary information.
