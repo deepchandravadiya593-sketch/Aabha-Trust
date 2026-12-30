@@ -1,20 +1,22 @@
 # Aabha Trust — Project Status
 
 ## Current phase
-**Phase 2 — Supabase database foundation: code prepared; manual migration application pending.**
+**Phase 3 — Staff authentication and admin overview implemented; live deployment/configuration and validation pending.**
 
 ## Completed in the repository
 - Next.js App Router and TypeScript project structure.
 - Responsive public website pages and shared layout.
 - GitHub Actions workflow for lint, type-check and production build.
-- Supabase initial SQL migration at `supabase/migrations/202612300001_initial_schema.sql`.
-- Supabase setup guide at `SUPABASE_SETUP.md`.
-- Supabase JS and SSR dependencies added.
-- Browser and cookie-aware server Supabase client helpers added.
-- Next.js 15 middleware added to refresh Supabase Auth sessions using verified claims.
-- Environment template updated to publishable/secret key naming.
+- Supabase initial SQL migration and setup guide.
+- Supabase JS and SSR dependencies.
+- Browser and cookie-aware server Supabase client helpers.
+- Next.js middleware to refresh cookie-backed Supabase sessions.
+- Staff-only email/password sign-in at `/admin/login`.
+- Protected staff overview at `/admin`, with role-gated summary counts.
+- Sign-out route.
+- Admin workspace responsive styling.
 
-## Supabase migration scope
+## Supabase database
 - Profiles linked to Supabase Auth users.
 - Protected role assignments: super_admin, admin, editor and finance.
 - Publicly readable published projects; content staff manage project records.
@@ -23,14 +25,14 @@
 - Admin-readable audit log table.
 - RLS enabled for every application table.
 
-## Manual Supabase setup still required
-1. Run the initial SQL migration in the Supabase SQL Editor.
-2. Create the first owner account under Authentication → Users.
-3. Assign that account the `super_admin` role using the one-time SQL in `SUPABASE_SETUP.md`.
-4. Add the project URL and publishable key to the hosting provider's environment variables.
+## Manual setup / deployment still required
+1. The user has reported that the migration and first owner role setup were completed.
+2. Add the Supabase URL and publishable key as hosting environment variables.
+3. Once a production URL exists, configure Supabase Authentication → URL Configuration.
+4. Verify owner login against the deployed application.
 
 ## Not implemented yet
-- Admin sign-in screens and protected admin dashboard.
+- Dedicated screens for project CRUD and enquiry management.
 - Server-side donation creation, verification, receipts and payment integration.
 - Storage buckets and policies for project media/documents.
 - Email notifications, spam controls, backups and operational monitoring.
@@ -41,4 +43,4 @@
 - Never mark a donation verified based only on a screenshot or user-entered reference.
 - Public clients cannot read or create donation records in the initial schema.
 - Do not publish unverified registration, tax, address, contact, payment, impact or beneficiary information.
-- The migration has not yet been executed against the live Supabase project; database success is not claimed until the user runs it and confirms the result.
+- GitHub Actions/build status must be checked before claiming the code has passed validation.
