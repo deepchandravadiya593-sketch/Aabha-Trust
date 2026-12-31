@@ -19,9 +19,9 @@ export default function EnquiriesPage() {
   const [saving,setSaving] = useState("");
   useEffect(()=>{let active=true; (async()=>{
     const supabase=createClient(); const {data:{user}}=await supabase.auth.getUser();
-    if(!user){window.location.replace("/admin/login/");return;}
+    if(!user){window.location.replace(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/admin/login/`);return;}
     const {data:allowed}=await supabase.rpc("has_any_staff_role");
-    if(!allowed){window.location.replace("/admin/login/?error=unauthorized");return;}
+    if(!allowed){window.location.replace(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/admin/login/?error=unauthorized`);return;}
     const results=await Promise.all(groups.map(g=>supabase.from(g.table).select(g.fields).order("created_at",{ascending:false}).limit(50)));
     if(!active)return;
     const next:Record<string,Row[]>={}; results.forEach((r,i)=>{next[groups[i].table]=(r.data??[]) as Row[];});
