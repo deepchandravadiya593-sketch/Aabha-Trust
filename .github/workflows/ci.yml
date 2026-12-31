@@ -20,17 +20,25 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure public Supabase client
         env:
-          SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
-          SUPABASE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_URL: \${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_KEY: \${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
         run: |
+          test -n "$SUPABASE_URL" || (echo "Missing NEXT_PUBLIC_SUPABASE_URL repository variable" && exit 1)
+          test -n "$SUPABASE_KEY" || (echo "Missing NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY repository variable" && exit 1)
           mkdir -p assets
           cat > assets/config.js <<EOF
-          window.AABHA_CONFIG = { url: "${SUPABASE_URL}", key: "${SUPABASE_KEY}" };
+          window.AABHA_CONFIG = { url: "$SUPABASE_URL", key: "$SUPABASE_KEY" };
           EOF
+      - name: Prepare static website artifact
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -R assets about work transparency donate contact partner volunteer privacy terms donation-policy admin _site/
+          touch _site/.nojekyll
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy to GitHub Pages
         if: github.event_name != 'pull_request'
         id: deployment
