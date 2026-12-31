@@ -49,3 +49,28 @@ The static website uses Supabase browser authentication. The admin pages query S
 - A screenshot or typed UPI reference is not proof of payment.
 - Never expose a secret/service-role key.
 - Do not publish unverified registration, tax, address, contact, payment, impact or beneficiary information.
+
+
+## 6. Project media and audit history (new migration)
+
+Apply `supabase/migrations/202612310001_storage_audit.sql` once in **Supabase → SQL Editor** after the initial schema migration.
+
+It creates the public-read / content-staff-write `aabha-project-media` Storage bucket (8 MB image limit) and adds privacy-conscious audit events for project, donation and enquiry changes. Audit metadata stores the action, record type, record ID and status only; it does not copy names, emails, phone numbers, messages or payment references.
+
+After applying it:
+1. Sign in with an account that has the `super_admin`, `admin` or `editor` role.
+2. Open Admin → Projects → New project.
+3. Upload an authorised JPG, PNG, WebP or AVIF cover image under 8 MB, or provide an existing public image URL.
+4. Save as draft, review the project, then publish it from the project list.
+5. A `super_admin` or `admin` can open Admin → Audit history.
+
+If the migration has not been applied, media uploads and audit history will show a setup/permission error. The public website and existing forms remain separate from this optional migration.
+
+## 7. Production launch checklist
+
+- Replace all demo copy, placeholder contacts, sample project cards and stock imagery with Trust-approved material and properly licensed photographs.
+- Confirm the Trust's legal identity, registration, governing documents, privacy contact and all applicable disclosures with qualified advisers.
+- Complete and review the privacy, terms and donation policy before collecting real personal information.
+- Do not enable donations until an approved payment provider / bank workflow, reconciliation procedure, receipts and refund handling are implemented and tested. The current public donation page is intentionally non-transactional.
+- Add a transactional email provider through a server-side Supabase Edge Function or another trusted backend. Do not put email API keys in the browser or GitHub Pages assets.
+- Test each staff role with a separate account and verify RLS from an unauthorised session.
