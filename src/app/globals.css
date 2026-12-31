@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
   --forest: #123b32;
   --forest-deep: #0c2b25;
   --ivory: #f7f5ef;
