@@ -18,9 +18,9 @@ export default function AdminDashboardPage() {
     const load = async () => {
       const supabase = createClient();
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) { window.location.replace("/admin/login/"); return; }
+      if (!user) { window.location.replace(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/admin/login/`); return; }
       const { data: staff } = await supabase.rpc("has_any_staff_role");
-      if (!staff) { await supabase.auth.signOut(); window.location.replace("/admin/login/?error=unauthorized"); return; }
+      if (!staff) { await supabase.auth.signOut(); window.location.replace(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/admin/login/?error=unauthorized`); return; }
       const { data: financeAllowed } = await supabase.rpc("can_manage_finance");
       const [v,p,m,pr,d] = await Promise.all([
         supabase.from("volunteer_applications").select("id", { count:"exact", head:true }).eq("status","new"),
@@ -38,7 +38,7 @@ export default function AdminDashboardPage() {
     return () => { active = false; };
   }, []);
 
-  async function signOut() { await createClient().auth.signOut(); window.location.replace("/admin/login/"); }
+  async function signOut() { await createClient().auth.signOut(); window.location.replace(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/admin/login/`); }
   const cards = [
     {label:"New volunteer applications",value:counts.volunteers,icon:HandHeart},
     {label:"New partner enquiries",value:counts.partners,icon:HeartHandshake},
