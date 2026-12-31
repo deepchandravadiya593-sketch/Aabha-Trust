@@ -20,8 +20,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure public Supabase client
         env:
-          SUPABASE_URL: \${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
-          SUPABASE_KEY: \${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
         run: |
           test -n "$SUPABASE_URL" || (echo "Missing NEXT_PUBLIC_SUPABASE_URL repository variable" && exit 1)
           test -n "$SUPABASE_KEY" || (echo "Missing NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY repository variable" && exit 1)
