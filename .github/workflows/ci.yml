@@ -7,6 +7,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  pages: write
+  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -22,7 +24,9 @@ jobs:
           SUPABASE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
         run: |
           mkdir -p assets
-          printf 'window.AABHA_CONFIG = { url: "%s", key: "%s" };\\n' "$SUPABASE_URL" "$SUPABASE_KEY" > assets/config.js
+          cat > assets/config.js <<EOF
+          window.AABHA_CONFIG = { url: "${SUPABASE_URL}", key: "${SUPABASE_KEY}" };
+          EOF
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
