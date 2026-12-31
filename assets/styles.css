@@ -293,3 +293,29 @@ textarea.public-input{min-height:125px;resize:vertical;line-height:1.65}
 .project-card-body summary{cursor:pointer;font-weight:700}
 .project-empty{grid-column:1/-1;padding:30px;background:#f5f3ed;border:1px solid var(--line)}
 @media(max-width:700px){.form-grid,.public-project-grid{grid-template-columns:1fr}.quote-section{padding:55px 0}.quote-bottom{align-items:flex-start;flex-direction:column}.content-panel{padding:23px}.public-project-card img,.project-image-placeholder{height:190px}}
+
+
+/* Clearly identify fictional preview content across the public website. */
+.demo-banner {
+  padding: 11px 20px;
+  background: #f3e7c9;
+  color: #4a3816;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 700;
+  letter-spacing: .15px;
+  border-bottom: 1px solid rgba(74,56,22,.16);
+}
+.notice-panel .demo-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 9px;
+  background: #f3e7c9;
+  color: #4a3816;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
