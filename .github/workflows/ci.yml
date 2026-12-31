@@ -1,57 +1,33 @@
-name: Build and deploy Aabha Trust to GitHub Pages
-
+name: Deploy Aabha Trust static website
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: pages
   cancel-in-progress: true
-
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install dependencies
-        run: npm install
-      - name: Run lint
-        run: npm run lint
-      - name: Check TypeScript
-        run: npm run typecheck
-      - name: Build static website
-        run: npm run build
+      - name: Configure public Supabase client
         env:
-          NEXT_PUBLIC_BASE_PATH: /Aabha-Trust
-          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
-      - name: Upload GitHub Pages artifact
+          SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          mkdir -p assets
+          printf 'window.AABHA_CONFIG = { url: "%s", key: "%s" };\\n' "$SUPABASE_URL" "$SUPABASE_KEY" > assets/config.js
+      - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
-
-  deploy:
-    if: github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
+          path: .
       - name: Deploy to GitHub Pages
+        if: github.event_name != 'pull_request'
         id: deployment
         uses: actions/deploy-pages@v4
